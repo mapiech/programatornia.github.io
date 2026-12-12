@@ -317,7 +317,7 @@ footer.wrap {
 /* ---------- handwritten greeting ---------- */
 h1.handwritten {
   font-family: "Caveat", "Segoe Script", "Bradley Hand", cursive;
-  font-size: clamp(2.6rem, 7vw, 3.9rem);
+  font-size: clamp(2.1rem, 5.5vw, 3rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0;
