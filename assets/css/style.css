@@ -221,3 +221,7 @@ footer .wrap {
 @media (max-width: 600px) {
   .skills { grid-template-columns: 1fr; }
 }
+
+.skills > div:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
