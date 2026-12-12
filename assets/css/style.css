@@ -317,7 +317,7 @@ footer.wrap {
 /* ---------- handwritten greeting ---------- */
 h1.handwritten {
   font-family: "Caveat", "Segoe Script", "Bradley Hand", cursive;
-  font-size: clamp(2.6rem, 7vw, 3.9rem);
+  font-size: clamp(2.1rem, 5.5vw, 3rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 0;
@@ -335,3 +335,23 @@ h1.handwritten {
   from { clip-path: inset(-10% 100% -10% 0); }
   to { clip-path: inset(-10% 0 -10% 0); }
 }
+
+/* ---------- final command link ---------- */
+.run {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(230, 233, 239, 0.4);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.run:hover,
+.run:focus-visible {
+  color: var(--green);
+  border-bottom-color: var(--green);
+  outline: none;
+}
+
+.run:empty { border-bottom: 0; }
+.cmd--idle .caret { margin-left: 0.15em; }
+.js-typing .cmd--idle:not(.is-done) .caret { animation: none; }
+.js-typing .cmd--idle .run.is-typing + .caret { animation: none; }

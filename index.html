@@ -88,7 +88,7 @@
           </div>
         </div>
 
-        <p class="cmd cmd--idle" aria-hidden="true"><span class="ps1"><span class="host">marek@programatornia:</span>~$</span> <span class="caret"></span></p>
+        <p class="cmd cmd--idle"><span class="ps1"><span class="host">marek@programatornia:</span>~$</span> <a class="run" href="mailto:contact@programatornia.dev?subject=New%20project">start new project</a><span class="caret" aria-hidden="true"></span></p>
       </div>
     </section>
   </main>
@@ -111,6 +111,9 @@
       var steps = Array.prototype.slice.call(term.querySelectorAll(".step"));
       var idle = term.querySelector(".cmd--idle");
       var skipped = false;
+      var runLink = idle.querySelector(".run");
+      var runText = runLink.textContent;
+      runLink.textContent = "";
 
       document.documentElement.classList.add("js-typing");
       if (document.fonts && document.fonts.load) document.fonts.load('700 1em "Caveat"');
@@ -139,7 +142,13 @@
 
       function run(n) {
         if (skipped) return;
-        if (n >= steps.length) { idle.classList.add("is-on"); return; }
+        if (n >= steps.length) {
+          idle.classList.add("is-on");
+          setTimeout(function () {
+            type(runLink, runText, function () { idle.classList.add("is-done"); });
+          }, 500);
+          return;
+        }
         var step = steps[n];
         step.classList.add("is-on");
         setTimeout(function () {
@@ -161,7 +170,9 @@
           t.classList.remove("is-typing");
           s.classList.add("is-on", "is-done");
         });
-        idle.classList.add("is-on");
+        runLink.textContent = runText;
+        runLink.classList.remove("is-typing");
+        idle.classList.add("is-on", "is-done");
       }
       document.addEventListener("keydown", skip);
       term.addEventListener("click", skip);
