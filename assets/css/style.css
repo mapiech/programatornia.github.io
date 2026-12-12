@@ -330,3 +330,11 @@ h1::after { transition: width 0.6s ease 0.4s; }
 @media (prefers-reduced-motion: reduce) {
   .glow, .prompt .dot, .prompt .caret { animation: none; }
 }
+
+/* ---------- company details ---------- */
+.footer-info address {
+  margin-top: 0.15rem;
+  font-style: normal;
+  font-size: 0.8125rem;
+  color: #6f788c;
+}
