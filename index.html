@@ -8,7 +8,7 @@
   <meta name="description"
     content="Programatornia, Marek Piechocki, Experienced Ruby on Rails developer with over 20 years of expertise, specializing in web applications, Node.js, JavaScript, React, React Native, Expo, Turbo, AWS, Heroku, microservices, Shopify Apps, AI programming, OpenAI, Gemini, audio/video AI apps, and more">
   <meta name="author" content="Marek Piechocki">
-  <meta name="theme-color" content="#0b0f17">
+  <meta name="theme-color" content="#0a0d14">
   <link rel="alternate" type="application/rss+xml" href="/rss.xml">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -16,90 +16,156 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 
 <body>
-  <div class="bg" aria-hidden="true"><div class="glow glow--a"></div><div class="glow glow--b"></div></div>
-  <header>
-    <div class="wrap">
-      <a href="/" class="logo" aria-label="Programatornia, Marek Piechocki">
-        <img src="/assets/images/logo-dark.png" width="150" alt="Programatornia, Marek Piechocki">
-      </a>
-    </div>
+  <header class="wrap">
+    <a href="/" class="logo" aria-label="Programatornia, Marek Piechocki">
+      <img src="/assets/images/logo-dark.png" width="140" alt="Programatornia, Marek Piechocki">
+    </a>
   </header>
 
-  <main>
-    <div class="wrap">
-      <section class="card">
-        <div class="prompt reveal" aria-hidden="true"><span class="dot"></span>~/programatornia<span class="caret"></span></div>
-        <h1 class="reveal">Hi there, I&#x27;m <span class="accent">Marek</span> 👋</h1>
-        <p class="reveal">I’m a senior software engineer with over 20 years of experience building reliable, scalable web
-          applications, with Ruby on Rails at the core of my work. Today I combine that solid foundation with modern AI
-          to deliver products that are practical, maintainable and ready for production.</p>
-        <dl class="skills reveal">
-          <div>
-            <dt>Web development</dt>
-            <dd>Ruby on Rails, Node.js, JavaScript, React, Turbo</dd>
+  <main class="wrap">
+    <section class="term" aria-label="Programatornia, Marek Piechocki">
+      <div class="term__bar" aria-hidden="true">
+        <span class="term__dots"><i></i><i></i><i></i></span>
+        <span class="term__title">marek@programatornia: ~</span>
+      </div>
+
+      <div class="term__body" id="term">
+        <div class="step">
+          <p class="cmd"><span class="ps1"><span class="host">marek@programatornia:</span>~$</span> <span class="typed">whoami</span></p>
+          <div class="out">
+            <h1>Hi there, I&#x27;m <span class="hl">Marek</span> 👋</h1>
           </div>
-          <div>
-            <dt>Mobile development</dt>
-            <dd>React Native, Expo</dd>
+        </div>
+
+        <div class="step">
+          <p class="cmd"><span class="ps1"><span class="host">marek@programatornia:</span>~$</span> <span class="typed">cat about.txt</span></p>
+          <div class="out">
+            <p>I’m a senior software engineer with over 20 years of experience building reliable, scalable web
+              applications, with Ruby on Rails at the core of my work. Today I combine that solid foundation with modern
+              AI to deliver products that are practical, maintainable and ready for production.</p>
           </div>
-          <div>
-            <dt>Artificial intelligence</dt>
-            <dd>AI programming, OpenAI, Gemini, audio and video AI applications</dd>
+        </div>
+
+        <div class="step">
+          <p class="cmd"><span class="ps1"><span class="host">marek@programatornia:</span>~$</span> <span class="typed">ls skills/</span></p>
+          <div class="out">
+            <dl class="skills">
+              <div>
+                <dt>web-development/</dt>
+                <dd>Ruby on Rails, Node.js, JavaScript, React, Turbo</dd>
+              </div>
+              <div>
+                <dt>mobile-development/</dt>
+                <dd>React Native, Expo</dd>
+              </div>
+              <div>
+                <dt>artificial-intelligence/</dt>
+                <dd>AI programming, OpenAI, Gemini, audio and video AI applications</dd>
+              </div>
+              <div>
+                <dt>cloud-and-infrastructure/</dt>
+                <dd>AWS, Heroku, microservices, Linux administration</dd>
+              </div>
+              <div>
+                <dt>e-commerce/</dt>
+                <dd>Shopify Apps</dd>
+              </div>
+            </dl>
           </div>
-          <div>
-            <dt>Cloud &amp; infrastructure</dt>
-            <dd>AWS, Heroku, microservices, Linux administration</dd>
+        </div>
+
+        <div class="step">
+          <p class="cmd"><span class="ps1"><span class="host">marek@programatornia:</span>~$</span> <span class="typed">cat contact.txt</span></p>
+          <div class="out">
+            <p>If you’re looking for an experienced developer with a broad skill set to help bring your project to life,
+              feel free to reach out to me at <a class="email" href="mailto:contact@programatornia.dev">contact@programatornia.dev</a>.</p>
+            <p class="cta">Let’s build something great together!</p>
           </div>
-          <div>
-            <dt>E-commerce</dt>
-            <dd>Shopify Apps</dd>
-          </div>
-        </dl>
-        <p class="reveal">If you’re looking for an experienced developer with a broad skill set to help bring your project to life,
-          feel free to reach out to me at <a class="email" href="mailto:contact@programatornia.dev">contact@programatornia.dev</a>. </p>
-        <p class="cta reveal">Let’s build something great together!</p>
-      </section>
-    </div>
+        </div>
+
+        <p class="cmd cmd--idle" aria-hidden="true"><span class="ps1"><span class="host">marek@programatornia:</span>~$</span> <span class="caret"></span></p>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <div class="footer-info">
-        <div>© Copyright <span id="year">2026</span> by Programatornia, Marek Piechocki</div>
-        <address>Zwycięstwa 10, 44-100 Gliwice · NIP: 6112600381</address>
-      </div>
-      <a class="footer-link" href="https://przesieka.camp" target="_blank" rel="noopener">
-        przesieka.camp
-      </a>
+  <footer class="wrap">
+    <div class="footer-info">
+      <div>© Copyright <span id="year">2026</span> by Programatornia, Marek Piechocki</div>
+      <address>Zwycięstwa 10, 44-100 Gliwice · NIP: 6112600381</address>
     </div>
+    <a class="footer-link" href="https://przesieka.camp" target="_blank" rel="noopener">przesieka.camp</a>
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+
     (function () {
-      var items = document.querySelectorAll(".reveal");
-      if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        items.forEach(function (el) { el.classList.add("is-visible"); });
-        return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      var term = document.getElementById("term");
+      var steps = Array.prototype.slice.call(term.querySelectorAll(".step"));
+      var idle = term.querySelector(".cmd--idle");
+      var skipped = false;
+
+      document.documentElement.classList.add("js-typing");
+
+      var texts = steps.map(function (s) {
+        var t = s.querySelector(".typed");
+        var txt = t.textContent;
+        t.textContent = "";
+        return txt;
+      });
+
+      function type(el, text, done) {
+        var i = 0;
+        el.classList.add("is-typing");
+        (function tick() {
+          if (skipped) return;
+          el.textContent = text.slice(0, ++i);
+          if (i < text.length) {
+            setTimeout(tick, 45 + Math.random() * 55);
+          } else {
+            el.classList.remove("is-typing");
+            setTimeout(done, 220);
+          }
+        })();
       }
-      document.documentElement.classList.add("js-reveal");
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+
+      function run(n) {
+        if (skipped) return;
+        if (n >= steps.length) { idle.classList.add("is-on"); return; }
+        var step = steps[n];
+        step.classList.add("is-on");
+        setTimeout(function () {
+          type(step.querySelector(".typed"), texts[n], function () {
+            if (skipped) return;
+            step.classList.add("is-done");
+            setTimeout(function () { run(n + 1); }, n === 0 ? 450 : 650);
+          });
+        }, 250);
+      }
+
+      // Click/tap in the terminal or any key shows everything at once.
+      function skip() {
+        if (skipped) return;
+        skipped = true;
+        steps.forEach(function (s, i) {
+          var t = s.querySelector(".typed");
+          t.textContent = texts[i];
+          t.classList.remove("is-typing");
+          s.classList.add("is-on", "is-done");
         });
-      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-      items.forEach(function (el, i) {
-        el.style.transitionDelay = Math.min(i * 90, 450) + "ms";
-        io.observe(el);
-      });
-      document.querySelectorAll(".skills > div").forEach(function (el, i) {
-        el.style.transitionDelay = 250 + i * 80 + "ms";
-      });
+        idle.classList.add("is-on");
+      }
+      document.addEventListener("keydown", skip);
+      term.addEventListener("click", skip);
+
+      setTimeout(function () { run(0); }, 400);
     })();
   </script>
 </body>
