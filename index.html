@@ -6,46 +6,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Programatornia, Marek Piechocki</title>
   <meta name="description"
-    content="Programatornia, Marek Piechocki, Experienced Ruby on Rails developer with nearly 20 years of expertise, specializing in web applications, Node.js, JavaScript, Turbo, AWS, Heroku, microservices, Shopify Apps, and more">
+    content="Programatornia, Marek Piechocki, Experienced Ruby on Rails developer with nearly 20 years of expertise, specializing in web applications, Node.js, JavaScript, React, React Native, Expo, Turbo, AWS, Heroku, microservices, Shopify Apps, AI programming, OpenAI, Gemini, audio/video AI apps, and more">
   <meta name="author" content="Marek Piechocki">
+  <meta name="theme-color" content="#0b0f17">
   <link rel="alternate" type="application/rss+xml" href="/rss.xml">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="stylesheet" href="/astro/index.DymsBjdX.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 
-<body class="bg-logo">
-  <div class="mx-auto max-w-screen-lg px-3 py-6">
-    <div class="flex flex-col gap-y-3 sm:flex-row sm:items-center sm:justify-between"><a href="/">
-        <div
-          class="flex items-center bg-gradient-to-br from-sky-500 to-cyan-400 bg-clip-text text-xl font-bold text-transparent">
-          <img src="/assets/images/logo.png" width="200"/></div>
-      </a></div>
-  </div>
-  <div class="mx-auto max-w-screen-lg px-3 py-4">
-    <div class="flex flex-col items-center md:flex-row md:justify-between md:gap-x-24">
-      <div>
-        <h1 class="text-3xl font-bold">Hi there, I&#x27;m <span
-            class="bg-gradient-to-br from-sky-500 to-cyan-400 bg-clip-text text-transparent">Marek</span> 👋</h1>
-        <p class="mt-3">I am a seasoned Ruby on Rails developer with nearly 20 years of experience crafting high-quality, scalable
-          web applications. My expertise extends beyond Rails to include Node.js, JavaScript, Turbo, AWS services,
-          Heroku, simple Linux administration, microservices, Shopify Apps, OpenAI and many more, enabling me to tackle
-          a wide variety of technical challenges and deliver tailored solutions.</p>
-        <p class="mt-3">If you’re looking for an experienced developer with a broad skill set to help bring your project to life,
-          feel free to reach out to me at <span class="text-underlined">contact@programatornia.dev</span>. </p>
-        <p class="mt-3">Let’s build something great together!</p>
-        <div class="mt-3 flex gap-1"></div>
-      </div>
-      <div class="shrink-0"></div>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="/" class="logo" aria-label="Programatornia, Marek Piechocki">
+        <img src="/assets/images/logo-dark.png" width="150" alt="Programatornia, Marek Piechocki">
+      </a>
     </div>
-  </div>
-  <div class="mx-auto max-w-screen-lg px-3 py-6">
-    <div class="border-t border-gray-400 pt-5">
-      <div class="text-sm text-gray-400">© Copyright <!-- -->2025<!-- --> by <!-- -->Programatornia, Marek Piechocki
-      </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="card">
+        <h1>Hi there, I&#x27;m <span class="accent">Marek</span> 👋</h1>
+        <p>I’m a senior software engineer with nearly 20 years of experience building reliable, scalable web
+          applications, with Ruby on Rails at the core of my work. Today I combine that solid foundation with modern AI
+          to deliver products that are practical, maintainable and ready for production.</p>
+        <dl class="skills">
+          <div>
+            <dt>Web development</dt>
+            <dd>Ruby on Rails, Node.js, JavaScript, React, Turbo</dd>
+          </div>
+          <div>
+            <dt>Mobile development</dt>
+            <dd>React Native, Expo</dd>
+          </div>
+          <div>
+            <dt>Artificial intelligence</dt>
+            <dd>AI programming, OpenAI, Gemini, audio and video AI applications</dd>
+          </div>
+          <div>
+            <dt>Cloud &amp; infrastructure</dt>
+            <dd>AWS, Heroku, microservices, Linux administration</dd>
+          </div>
+          <div>
+            <dt>E-commerce</dt>
+            <dd>Shopify Apps</dd>
+          </div>
+        </dl>
+        <p>If you’re looking for an experienced developer with a broad skill set to help bring your project to life,
+          feel free to reach out to me at <a class="email" href="mailto:contact@programatornia.dev">contact@programatornia.dev</a>. </p>
+        <p class="cta">Let’s build something great together!</p>
+      </section>
     </div>
-  </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>© Copyright <span id="year">2026</span> by Programatornia, Marek Piechocki</div>
+      <a class="footer-link" href="https://przesieka.camp" target="_blank" rel="noopener">
+        przesieka.camp
+      </a>
+    </div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 
 </html>
