@@ -313,3 +313,25 @@ footer.wrap {
 @media (prefers-reduced-motion: reduce) {
   .caret { animation: none; }
 }
+
+/* ---------- handwritten greeting ---------- */
+h1.handwritten {
+  font-family: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  font-size: clamp(2.6rem, 7vw, 3.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+  display: inline-block;
+  padding: 0.05em 0.1em 0.1em 0;
+}
+
+.js-typing .step.is-done h1.handwritten {
+  animation: write 1.4s cubic-bezier(0.6, 0.1, 0.3, 1) both;
+}
+
+@keyframes write {
+  from { clip-path: inset(-10% 100% -10% 0); }
+  to { clip-path: inset(-10% 0 -10% 0); }
+}
