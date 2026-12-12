@@ -21,6 +21,7 @@
 </head>
 
 <body>
+  <div class="bg" aria-hidden="true"><div class="glow glow--a"></div><div class="glow glow--b"></div></div>
   <header>
     <div class="wrap">
       <a href="/" class="logo" aria-label="Programatornia, Marek Piechocki">
@@ -32,11 +33,12 @@
   <main>
     <div class="wrap">
       <section class="card">
-        <h1>Hi there, I&#x27;m <span class="accent">Marek</span> 👋</h1>
-        <p>I’m a senior software engineer with over 20 years of experience building reliable, scalable web
+        <div class="prompt reveal" aria-hidden="true"><span class="dot"></span>~/programatornia<span class="caret"></span></div>
+        <h1 class="reveal">Hi there, I&#x27;m <span class="accent">Marek</span> 👋</h1>
+        <p class="reveal">I’m a senior software engineer with over 20 years of experience building reliable, scalable web
           applications, with Ruby on Rails at the core of my work. Today I combine that solid foundation with modern AI
           to deliver products that are practical, maintainable and ready for production.</p>
-        <dl class="skills">
+        <dl class="skills reveal">
           <div>
             <dt>Web development</dt>
             <dd>Ruby on Rails, Node.js, JavaScript, React, Turbo</dd>
@@ -58,9 +60,9 @@
             <dd>Shopify Apps</dd>
           </div>
         </dl>
-        <p>If you’re looking for an experienced developer with a broad skill set to help bring your project to life,
+        <p class="reveal">If you’re looking for an experienced developer with a broad skill set to help bring your project to life,
           feel free to reach out to me at <a class="email" href="mailto:contact@programatornia.dev">contact@programatornia.dev</a>. </p>
-        <p class="cta">Let’s build something great together!</p>
+        <p class="cta reveal">Let’s build something great together!</p>
       </section>
     </div>
   </main>
@@ -74,7 +76,29 @@
     </div>
   </footer>
 
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    (function () {
+      var items = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        items.forEach(function (el) { el.classList.add("is-visible"); });
+        return;
+      }
+      document.documentElement.classList.add("js-reveal");
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      items.forEach(function (el, i) {
+        el.style.transitionDelay = Math.min(i * 90, 450) + "ms";
+        io.observe(el);
+      });
+      document.querySelectorAll(".skills > div").forEach(function (el, i) {
+        el.style.transitionDelay = 250 + i * 80 + "ms";
+      });
+    })();
+  </script>
 </body>
 
 </html>
