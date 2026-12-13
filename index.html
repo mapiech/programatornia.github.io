@@ -17,8 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
-  <link rel="preload" href="/assets/fonts/caveat-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=8">
+  <link rel="stylesheet" href="/assets/css/style.css?v=9">
 </head>
 
 <body>
@@ -36,25 +35,16 @@
       </div>
 
       <div class="term__body" id="term">
-        <div class="step">
-          <p class="cmd"><span class="ps1"><span class="host">marek@programatornia:</span>~$</span> <span class="typed">whoami</span></p>
-          <div class="out">
-            <h1 class="handwritten">Hi there, I&#x27;m <span class="hl">Marek</span></h1>
-          </div>
-        </div>
-
-        <div class="step">
-          <p class="cmd"><span class="ps1"><span class="host">marek@programatornia:</span>~$</span> <span class="typed">cat about.txt</span></p>
-          <div class="out">
+        <div id="screen" aria-live="polite">
+          <!-- Command outputs. Without JavaScript all of them are shown; with JavaScript they become the terminal's commands. -->
+          <div class="block" data-cmd="whoami">
+            <h1>Hi there, I&#x27;m <span class="hl">Marek</span></h1>
             <p>I’m a senior software engineer with over 20 years of experience building reliable, scalable web
               applications, with Ruby on Rails at the core of my work. Today I combine that solid foundation with modern
               AI to deliver products that are practical, maintainable and ready for production.</p>
           </div>
-        </div>
 
-        <div class="step">
-          <p class="cmd"><span class="ps1"><span class="host">marek@programatornia:</span>~$</span> <span class="typed">ls skills/</span></p>
-          <div class="out">
+          <div class="block" data-cmd="skills">
             <dl class="skills">
               <div>
                 <dt>web-development/</dt>
@@ -78,18 +68,23 @@
               </div>
             </dl>
           </div>
-        </div>
 
-        <div class="step">
-          <p class="cmd"><span class="ps1"><span class="host">marek@programatornia:</span>~$</span> <span class="typed">cat contact.txt</span></p>
-          <div class="out">
+          <div class="block" data-cmd="contact">
             <p>If you’re looking for an experienced developer with a broad skill set to help bring your project to life,
               feel free to reach out to me at <a class="email" href="mailto:contact@programatornia.dev">contact@programatornia.dev</a>.</p>
             <p class="cta">Let’s build something great together!</p>
           </div>
+
+          <div class="block" data-cmd="start">
+            <p><a class="run" href="mailto:contact@programatornia.dev?subject=New%20project">start new project</a></p>
+          </div>
         </div>
 
-        <p class="cmd cmd--idle"><span class="ps1"><span class="host">marek@programatornia:</span>~$</span> <a class="run" href="mailto:contact@programatornia.dev?subject=New%20project">start new project</a><span class="caret" aria-hidden="true"></span></p>
+        <form class="cmd prompt-line" id="prompt" autocomplete="off" hidden>
+          <label for="cmd-input" class="ps1"><span class="host">marek@programatornia:</span>~$</label>
+          <input id="cmd-input" class="cmd-input" type="text" spellcheck="false" autocapitalize="off"
+            autocorrect="off" aria-label="Type a command, for example help">
+        </form>
       </div>
     </section>
   </main>
@@ -102,85 +97,7 @@
     <a class="footer-link" href="https://przesieka.camp" target="_blank" rel="noopener">przesieka.camp</a>
   </footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    (function () {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-      var term = document.getElementById("term");
-      var steps = Array.prototype.slice.call(term.querySelectorAll(".step"));
-      var idle = term.querySelector(".cmd--idle");
-      var skipped = false;
-      var runLink = idle.querySelector(".run");
-      var runText = runLink.textContent;
-      runLink.textContent = "";
-
-      document.documentElement.classList.add("js-typing");
-      if (document.fonts && document.fonts.load) document.fonts.load('700 1em "Caveat"');
-
-      var texts = steps.map(function (s) {
-        var t = s.querySelector(".typed");
-        var txt = t.textContent;
-        t.textContent = "";
-        return txt;
-      });
-
-      function type(el, text, done) {
-        var i = 0;
-        el.classList.add("is-typing");
-        (function tick() {
-          if (skipped) return;
-          el.textContent = text.slice(0, ++i);
-          if (i < text.length) {
-            setTimeout(tick, 45 + Math.random() * 55);
-          } else {
-            el.classList.remove("is-typing");
-            setTimeout(done, 220);
-          }
-        })();
-      }
-
-      function run(n) {
-        if (skipped) return;
-        if (n >= steps.length) {
-          idle.classList.add("is-on");
-          setTimeout(function () {
-            type(runLink, runText, function () { idle.classList.add("is-done"); });
-          }, 500);
-          return;
-        }
-        var step = steps[n];
-        step.classList.add("is-on");
-        setTimeout(function () {
-          type(step.querySelector(".typed"), texts[n], function () {
-            if (skipped) return;
-            step.classList.add("is-done");
-            setTimeout(function () { run(n + 1); }, n === 0 ? 450 : 650);
-          });
-        }, 250);
-      }
-
-      // Click/tap in the terminal or any key shows everything at once.
-      function skip() {
-        if (skipped) return;
-        skipped = true;
-        steps.forEach(function (s, i) {
-          var t = s.querySelector(".typed");
-          t.textContent = texts[i];
-          t.classList.remove("is-typing");
-          s.classList.add("is-on", "is-done");
-        });
-        runLink.textContent = runText;
-        runLink.classList.remove("is-typing");
-        idle.classList.add("is-on", "is-done");
-      }
-      document.addEventListener("keydown", skip);
-      term.addEventListener("click", skip);
-
-      setTimeout(function () { run(0); }, 400);
-    })();
-  </script>
+  <script src="/assets/js/terminal.js?v=9"></script>
 </body>
 
 </html>
