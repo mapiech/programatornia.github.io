@@ -1,11 +1,3 @@
-@font-face {
-  font-family: "Caveat";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/assets/fonts/caveat-700-latin.woff2") format("woff2");
-}
-
 :root {
   --bg: #0a0d14;
   --term: #0f141e;
@@ -131,9 +123,6 @@ main.wrap {
 }
 
 /* ---------- lines ---------- */
-.step + .step {
-  margin-top: 1.75rem;
-}
 
 .cmd {
   margin: 0;
@@ -217,9 +206,6 @@ h1 {
   color: var(--purple);
 }
 
-.cmd--idle {
-  margin-top: 1.75rem;
-}
 
 .caret {
   display: inline-block;
@@ -227,42 +213,6 @@ h1 {
   height: 1.15em;
   vertical-align: -0.2em;
   background: var(--fg);
-  animation: blink 1.05s steps(1) infinite;
-}
-
-/* ---------- typing animation (JS only) ---------- */
-.js-typing .step,
-.js-typing .cmd--idle {
-  display: none;
-}
-
-.js-typing .step.is-on,
-.js-typing .cmd--idle.is-on {
-  display: block;
-}
-
-.js-typing .step .out {
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
-
-.js-typing .step.is-done .out {
-  opacity: 1;
-  transform: none;
-}
-
-.js-typing .step:not(.is-done) .typed::after {
-  content: "";
-  display: inline-block;
-  width: 0.6em;
-  height: 1.15em;
-  vertical-align: -0.2em;
-  margin-left: 1px;
-  background: var(--fg);
-}
-
-.js-typing .step:not(.is-done) .typed:not(.is-typing)::after {
   animation: blink 1.05s steps(1) infinite;
 }
 
@@ -322,34 +272,63 @@ footer.wrap {
   .caret { animation: none; }
 }
 
-/* ---------- handwritten greeting ---------- */
-h1.handwritten {
-  font-family: "Caveat", "Segoe Script", "Bradley Hand", cursive;
-  font-size: clamp(2.1rem, 5.5vw, 3rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: 0;
-  transform: rotate(-1.5deg);
-  transform-origin: left center;
-  display: inline-block;
-  padding: 0.05em 0.1em 0.1em 0;
+/* ---------- interactive terminal ---------- */
+#screen > .out + .cmd,
+#screen > .cmd:not(:first-child) {
+  margin-top: 1.4rem;
 }
 
-.js-typing .step.is-done h1.handwritten {
-  animation: write 1.4s cubic-bezier(0.6, 0.1, 0.3, 1) both;
+.js-term .block + .block {
+  margin-top: 0;
 }
 
-@keyframes write {
-  from { clip-path: inset(-10% 100% -10% 0); }
-  to { clip-path: inset(-10% 0 -10% 0); }
+html:not(.js-term) .block + .block {
+  margin-top: 1.75rem;
 }
 
-/* ---------- final command link ---------- */
+.muted {
+  color: var(--muted) !important;
+}
+
+.hint {
+  color: var(--muted) !important;
+  margin-top: 1.4rem !important;
+}
+
+.cmd-link {
+  appearance: none;
+  padding: 0 0.15em;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(59, 182, 255, 0.1);
+  color: var(--sky);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.cmd-link:hover,
+.cmd-link:focus-visible {
+  background: rgba(59, 182, 255, 0.22);
+  color: #8fd6ff;
+  outline: none;
+}
+
+.help {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.2rem 1.5rem;
+  margin: 0.5rem 0 0;
+}
+
+.help > div { display: contents; }
+.help dt { margin: 0; }
+.help dd { margin: 0; color: var(--text); }
+
 .run {
   color: var(--fg);
   text-decoration: none;
   border-bottom: 1px dashed rgba(230, 233, 239, 0.4);
-  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 .run:hover,
@@ -359,7 +338,45 @@ h1.handwritten {
   outline: none;
 }
 
-.run:empty { border-bottom: 0; }
-.cmd--idle .caret { margin-left: 0.15em; }
-.js-typing .cmd--idle:not(.is-done) .caret { animation: none; }
-.js-typing .cmd--idle .run.is-typing + .caret { animation: none; }
+.prompt-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6em;
+  margin-top: 1.4rem;
+}
+
+.prompt-line[hidden] { display: none; }
+
+.cmd-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  caret-color: var(--fg);
+  outline: none;
+}
+
+.fade-in {
+  animation: fade-in 0.45s ease both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 640px) {
+  .help { grid-template-columns: max-content 1fr; gap: 0.2rem 1rem; }
+  .cmd-input { font-size: 16px; } /* avoid iOS zoom on focus */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { animation: none; }
+}
+
+.out h1 {
+  margin: 0.2rem 0 0.9rem;
+}
