@@ -392,3 +392,46 @@ html:not(.js-term) .block + .block {
   color: var(--sky);
   outline: none;
 }
+
+/* ---------- movable, resizable window ---------- */
+.term__tip { display: none; }
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .term {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    resize: both;
+    min-width: 420px;
+    min-height: 240px;
+    max-width: calc(100vw - 2rem);
+    will-change: transform;
+  }
+
+  .term__bar {
+    flex: none;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .term.is-dragging .term__bar { cursor: grabbing; }
+  .term.is-dragging { box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.95); }
+
+  .term__body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .term__tip {
+    display: block;
+    margin-left: auto;
+    font-size: 0.7rem;
+    color: #4b5468;
+    white-space: nowrap;
+  }
+
+  .term__dots i:nth-child(3) { cursor: pointer; }
+}
+
+#screen > .out:first-child .hint { margin-top: 0 !important; }

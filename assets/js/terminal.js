@@ -62,6 +62,7 @@
   }
 
   function keepPromptVisible() {
+    if (term.scrollHeight > term.clientHeight) term.scrollTop = term.scrollHeight;
     var r = form.getBoundingClientRect();
     if (r.bottom > window.innerHeight - 16) {
       form.scrollIntoView({ block: "end", behavior: reduceMotion ? "auto" : "smooth" });
@@ -83,6 +84,15 @@
       return "<div><dt>" + cmdButton(c.name) + "</dt><dd>" + c.desc + "</dd></div>";
     }).join("");
     return '<p class="muted">Available commands (type them or click):</p><dl class="help">' + rows + "</dl>";
+  }
+
+  function hint() {
+    print('<p class="hint">Type ' + cmdButton("help") + " to see what else you can do here.</p>", "fade-in");
+  }
+
+  function clearScreen() {
+    screen.innerHTML = "";
+    hint();
   }
 
   function run(raw) {
@@ -110,7 +120,7 @@
         window.location.href = "mailto:contact@programatornia.dev?subject=New%20project";
         break;
       case "clear":
-        screen.innerHTML = "";
+        clearScreen();
         break;
       case "sudo":
       case "sudo su":
@@ -150,7 +160,7 @@
     var afterWhoami = function () {
       print(blocks.whoami, "fade-in");
       setTimeout(function () {
-        print('<p class="hint">Type ' + cmdButton("help") + " to see what else you can do here.</p>", "fade-in");
+        hint();
         showPrompt();
       }, reduceMotion ? 0 : 500);
     };
@@ -193,7 +203,7 @@
       }
       e.preventDefault();
     } else if (e.key === "l" && e.ctrlKey) {
-      screen.innerHTML = "";
+      clearScreen();
       e.preventDefault();
     }
   });
@@ -211,6 +221,60 @@
     if (window.getSelection && String(window.getSelection())) return;
     if (!form.hidden) input.focus({ preventScroll: true });
   });
+
+  // ---------- movable, resizable window (desktop only) ----------
+  var win = document.querySelector(".term");
+  var bar = document.querySelector(".term__bar");
+  var desktop = window.matchMedia("(min-width: 768px) and (hover: hover) and (pointer: fine)");
+  var pos = { x: 0, y: 0 };
+  var drag = null;
+
+  function applyPos() {
+    win.style.transform = pos.x || pos.y ? "translate(" + pos.x + "px," + pos.y + "px)" : "";
+  }
+
+  function resetWindow() {
+    pos.x = pos.y = 0;
+    applyPos();
+    win.style.width = "";
+    win.style.height = "";
+  }
+
+  if (win && bar) {
+    bar.addEventListener("pointerdown", function (e) {
+      if (!desktop.matches || e.button !== 0) return;
+      drag = { startX: e.clientX, startY: e.clientY, x: pos.x, y: pos.y };
+      win.classList.add("is-dragging");
+      bar.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    bar.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var r = win.getBoundingClientRect();
+      var nx = drag.x + e.clientX - drag.startX;
+      var ny = drag.y + e.clientY - drag.startY;
+      // keep the title bar reachable on screen
+      var left = r.left - pos.x + nx;
+      var top = r.top - pos.y + ny;
+      if (left > window.innerWidth - 120) nx -= left - (window.innerWidth - 120);
+      if (left + r.width < 120) nx += 120 - (left + r.width);
+      if (top < 0) ny -= top;
+      if (top > window.innerHeight - 40) ny -= top - (window.innerHeight - 40);
+      pos.x = nx;
+      pos.y = ny;
+      applyPos();
+    });
+    function endDrag() {
+      drag = null;
+      win.classList.remove("is-dragging");
+    }
+    bar.addEventListener("pointerup", endDrag);
+    bar.addEventListener("pointercancel", endDrag);
+    bar.addEventListener("dblclick", resetWindow);
+    var maxBtn = bar.querySelector(".term__dots i:nth-child(3)");
+    if (maxBtn) maxBtn.addEventListener("click", resetWindow);
+    desktop.addEventListener && desktop.addEventListener("change", function (m) { if (!m.matches) resetWindow(); });
+  }
 
   intro();
 })();
