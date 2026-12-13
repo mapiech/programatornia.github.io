@@ -380,3 +380,15 @@ html:not(.js-term) .block + .block {
 .out h1 {
   margin: 0.2rem 0 0.9rem;
 }
+
+.footer-info address a {
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-info address a:hover,
+.footer-info address a:focus-visible {
+  color: var(--sky);
+  outline: none;
+}
