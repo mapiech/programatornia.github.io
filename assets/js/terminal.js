@@ -61,12 +61,48 @@
     return '<button type="button" class="cmd-link" data-run="' + name + '">' + name + "</button>";
   }
 
-  function keepPromptVisible() {
-    if (term.scrollHeight > term.clientHeight) term.scrollTop = term.scrollHeight;
-    var r = form.getBoundingClientRect();
-    if (r.bottom > window.innerHeight - 16) {
-      form.scrollIntoView({ block: "end", behavior: reduceMotion ? "auto" : "smooth" });
+  // Scroll so the line with the command that was just run sits at the top of the visible terminal.
+  var spacer = document.createElement("div");
+  spacer.className = "term-spacer";
+  spacer.setAttribute("aria-hidden", "true");
+  term.appendChild(spacer);
+  var lastLine = null;
+
+  function scrollToCommand(line) {
+    if (!line || !line.isConnected) return;
+    var behavior = reduceMotion ? "auto" : "smooth";
+    spacer.style.height = "0px";
+    var gap = 16;
+
+    // Window resized by the user: the terminal scrolls on its own.
+    if (term.scrollHeight > term.clientHeight + 1) {
+      var rel = line.getBoundingClientRect().top - term.getBoundingClientRect().top + term.scrollTop - gap;
+      var deficit = rel + term.clientHeight - term.scrollHeight;
+      if (deficit > 0) spacer.style.height = Math.ceil(deficit) + "px";
+      term.scrollTo({ top: rel, behavior: behavior });
+      setTimeout(function () {
+        if (Math.abs(term.scrollTop - rel) > 4) term.scrollTop = rel;
+      }, 700);
+      return;
     }
+
+    // Normal case: the page scrolls; keep the line just below the sticky header.
+    var header = document.querySelector("body > header");
+    var headerH = header ? header.getBoundingClientRect().height : 0;
+    var target = line.getBoundingClientRect().top + window.pageYOffset - headerH - gap;
+    var docH = document.documentElement.scrollHeight;
+    var need = target + window.innerHeight - docH;
+    if (need > 0) spacer.style.height = Math.ceil(need) + "px";
+    var y = Math.max(0, target);
+    window.scrollTo({ top: y, behavior: behavior });
+    // Some browsers drop or cut short a smooth scroll; make sure we end up there.
+    setTimeout(function () {
+      if (Math.abs(window.pageYOffset - y) > 4) window.scrollTo(0, y);
+    }, 700);
+  }
+
+  function keepPromptVisible() {
+    scrollToCommand(lastLine);
   }
 
   function print(html, cls) {
@@ -76,7 +112,9 @@
   }
 
   function echo(text) {
-    screen.appendChild(el("p", "cmd", PS1 + " " + escapeHtml(text)));
+    lastLine = el("p", "cmd", PS1 + " " + escapeHtml(text));
+    screen.appendChild(lastLine);
+    return lastLine;
   }
 
   function helpText() {
@@ -92,7 +130,10 @@
 
   function clearScreen() {
     screen.innerHTML = "";
+    lastLine = null;
+    spacer.style.height = "0px";
     hint();
+    if (term.scrollHeight > term.clientHeight + 1) term.scrollTop = 0;
   }
 
   function run(raw) {
