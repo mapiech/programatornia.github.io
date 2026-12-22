@@ -192,7 +192,17 @@
     })();
   }
 
+  var cmdBar = document.getElementById("cmd-bar");
+  function renderCmdBar() {
+    if (!cmdBar) return;
+    cmdBar.innerHTML = '<span class="cmd-bar__label">commands:</span> ' + commands.map(function (c) {
+      return cmdButton(c.name);
+    }).join(" ");
+    cmdBar.hidden = false;
+  }
+
   function showPrompt() {
+    renderCmdBar();
     form.hidden = false;
     if (!isTouch) input.focus({ preventScroll: true });
   }
