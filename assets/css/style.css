@@ -488,3 +488,26 @@ footer.wrap {
   box-shadow: 0 0 0 100vmax rgba(10, 13, 20, 0.94), 0 -1px 0 100vmax var(--border);
   clip-path: inset(-1px -100vmax 0);
 }
+
+/* ---------- always-visible command list above the prompt ---------- */
+.cmd-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+  margin-top: 1.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.85rem;
+}
+
+.cmd-bar[hidden] { display: none; }
+
+.cmd-bar__label {
+  color: var(--muted);
+  margin-right: 0.2rem;
+}
+
+.cmd-bar + .prompt-line {
+  margin-top: 0.7rem;
+}
