@@ -26,6 +26,7 @@
     { name: "skills", desc: "what I work with" },
     { name: "contact", desc: "how to reach me" },
     { name: "start", desc: "start a new project with me" },
+    { name: "matrix", desc: "a little surprise" },
     { name: "clear", desc: "clear the screen" },
     { name: "help", desc: "show this list" }
   ];
@@ -108,7 +109,35 @@
   function print(html, cls) {
     var out = el("div", "out" + (cls ? " " + cls : ""), html);
     screen.appendChild(out);
+    reveal(out);
     return out;
+  }
+
+  // Staggered reveal of the lines/rows of an output + "decoding" effect on highlighted words.
+  function reveal(out) {
+    if (reduceMotion) return;
+    var parts = out.querySelectorAll("h1, p, .skills > div, .help > div");
+    Array.prototype.forEach.call(parts, function (p, i) {
+      p.style.setProperty("--d", (i * 70) + "ms");
+      p.classList.add("rise");
+    });
+    Array.prototype.forEach.call(out.querySelectorAll(".hl"), scramble);
+  }
+
+  var GLYPHS = "<>/{}[]=+*#$%&_01";
+  function scramble(node) {
+    var final = node.textContent;
+    var frame = 0;
+    var total = 18;
+    (function step() {
+      var outStr = "";
+      for (var i = 0; i < final.length; i++) {
+        outStr += frame / total * final.length > i ? final[i] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      }
+      node.textContent = outStr;
+      if (++frame <= total) setTimeout(step, 40);
+      else node.textContent = final;
+    })();
   }
 
   function echo(text) {
@@ -163,6 +192,10 @@
       case "clear":
         clearScreen();
         break;
+      case "matrix":
+        print('<p class="muted">Wake up, visitor… (any key or click to exit)</p>');
+        if (window.programatorniaFx) window.programatorniaFx.rain();
+        break;
       case "sudo":
       case "sudo su":
       case "sudo -i":
@@ -207,6 +240,32 @@
     if (!isTouch) input.focus({ preventScroll: true });
   }
 
+  function boot(done) {
+    var lines = [
+      ["programatornia os v20.26", ""],
+      ["loading experience", "20+ years"],
+      ["mounting skills", "ok"],
+      ["connecting ai modules", "ok"],
+      ["ready", ""]
+    ];
+    var box = el("div", "boot");
+    screen.appendChild(box);
+    var i = 0;
+    (function next() {
+      if (i >= lines.length) {
+        setTimeout(function () {
+          box.classList.add("boot--done");
+          setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); done(); }, 350);
+        }, 250);
+        return;
+      }
+      var l = lines[i++];
+      box.appendChild(el("p", "boot__line",
+        '<span class="boot__arrow">›</span> ' + l[0] + (l[1] ? ' <span class="boot__ok">[ ' + l[1] + ' ]</span>' : "")));
+      setTimeout(next, 170 + Math.random() * 90);
+    })();
+  }
+
   function intro() {
     var afterWhoami = function () {
       print(blocks.whoami, "fade-in");
@@ -219,7 +278,7 @@
       echo("whoami");
       afterWhoami();
     } else {
-      setTimeout(function () { typeInto("whoami", afterWhoami); }, 450);
+      boot(function () { typeInto("whoami", afterWhoami); });
     }
   }
 
