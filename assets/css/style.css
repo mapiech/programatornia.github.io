@@ -521,3 +521,129 @@ footer.wrap {
 @media (max-width: 640px) {
   .footer-links { justify-content: center; }
 }
+
+/* =====================================================================
+   v2 — effects layer
+   ===================================================================== */
+
+/* animated background canvas */
+.fx-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.fx-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.fx-rain.is-on { opacity: 0.85; }
+
+/* terminal: rotating gradient border + cursor spotlight */
+@property --a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.term {
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background:
+    radial-gradient(420px circle at var(--mx, -500px) var(--my, -500px), rgba(59, 182, 255, 0.07), transparent 60%),
+    rgba(15, 20, 30, 0.88);
+  box-shadow:
+    0 40px 90px -40px rgba(0, 0, 0, 0.9),
+    0 0 80px -30px rgba(122, 107, 255, 0.35);
+}
+
+.term::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(from var(--a), #c94be0, #3bb6ff 25%, #222a39 40%, #222a39 60%, #7a6bff 75%, #c94be0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spin { to { --a: 360deg; } }
+
+.term__bar { background: rgba(22, 28, 40, 0.9); }
+
+/* name: gradient + glow */
+.hl {
+  background: linear-gradient(90deg, #c94be0, #7a6bff 45%, #3bb6ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 28px rgba(122, 107, 255, 0.35);
+}
+
+/* boot sequence */
+.boot {
+  font-size: 0.85rem;
+  color: var(--muted);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.boot--done { opacity: 0; transform: translateY(-6px); }
+.boot__line { margin: 0; animation: rise 0.25s ease both; }
+.boot__arrow { color: #c94be0; }
+.boot__ok { color: var(--green); }
+
+/* staggered reveal of output lines */
+.rise { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: var(--d, 0ms); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* command buttons glow */
+.cmd-link { transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
+.cmd-link:hover,
+.cmd-link:focus-visible {
+  box-shadow: 0 0 0 1px rgba(59, 182, 255, 0.45), 0 0 18px -2px rgba(59, 182, 255, 0.55);
+  transform: translateY(-1px);
+}
+
+/* skills rows: accent marker on hover */
+.js-term .skills dt { position: relative; transition: color 0.2s ease; }
+.js-term .skills > div:hover dt { color: #8fd6ff; }
+
+/* logo */
+header.wrap .logo { transition: filter 0.3s ease, transform 0.3s ease; }
+header.wrap .logo:hover { filter: drop-shadow(0 0 14px rgba(122, 107, 255, 0.6)); transform: translateY(-1px); }
+
+/* footer project links */
+.footer-link { position: relative; }
+.footer-link::after {
+  content: "";
+  position: absolute;
+  left: 1.1em;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: linear-gradient(90deg, #c94be0, #3bb6ff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.footer-link:hover::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .term::before, .rise, .boot__line { animation: none; }
+}
