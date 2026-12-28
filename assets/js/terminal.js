@@ -259,14 +259,14 @@
       if (i >= lines.length) {
         setTimeout(function () {
           box.classList.add("boot--done");
-          setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); done(); }, 350);
-        }, 250);
+          setTimeout(function () { if (box.parentNode) box.parentNode.removeChild(box); done(); }, 450);
+        }, 600);
         return;
       }
       var l = lines[i++];
       box.appendChild(el("p", "boot__line",
         '<span class="boot__arrow">›</span> ' + l[0] + (l[1] ? ' <span class="boot__ok">[ ' + l[1] + ' ]</span>' : "")));
-      setTimeout(next, 170 + Math.random() * 90);
+      setTimeout(next, 320 + Math.random() * 120);
     })();
   }
 

@@ -596,11 +596,11 @@ footer.wrap {
 .boot {
   font-size: 0.85rem;
   color: var(--muted);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
 .boot--done { opacity: 0; transform: translateY(-6px); }
-.boot__line { margin: 0; animation: rise 0.25s ease both; }
+.boot__line { margin: 0; animation: rise 0.4s ease both; }
 .boot__arrow { color: #c94be0; }
 .boot__ok { color: var(--green); }
 
