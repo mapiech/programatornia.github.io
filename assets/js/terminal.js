@@ -25,7 +25,7 @@
     { name: "whoami", desc: "who I am" },
     { name: "skills", desc: "what I work with" },
     { name: "contact", desc: "how to reach me" },
-    { name: "start", desc: "start a new project with me" },
+    { name: "mailme", desc: "email me about your project" },
     { name: "matrix", desc: "a little surprise" },
     { name: "clear", desc: "clear the screen" },
     { name: "help", desc: "show this list" }
@@ -35,7 +35,11 @@
     "ls skills": "skills",
     "ls skills/": "skills",
     "about": "whoami",
-    "start new project": "start",
+    "start new project": "mailme",
+    "start": "mailme",
+    "mail me": "mailme",
+    "mail-me": "mailme",
+    "mail": "mailme",
     "email": "contact",
     "cls": "clear",
     "?": "help",
@@ -185,8 +189,8 @@
       case "contact":
         print(blocks[name]);
         break;
-      case "start":
-        print(blocks.start + '<p class="muted">Opening your email app…</p>');
+      case "mailme":
+        print(blocks.mailme + '<p class="muted">Opening your email app…</p>');
         window.location.href = "mailto:contact@programatornia.dev?subject=New%20project";
         break;
       case "clear":
